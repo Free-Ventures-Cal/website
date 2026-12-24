@@ -1,6 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Layout, { Out } from "../Layout";
-import { LINKS } from "../links";
 import { partners } from "../data/partners";
 
 const REASONS = [
@@ -12,7 +12,7 @@ const REASONS = [
 
 export default function Partners() {
   return (
-    <Layout title="Partners" action={<a href={LINKS.partnerEmail}>Become a partner</a>}>
+    <Layout title="Partners" action={<Link to="/contact">Become a partner</Link>}>
       <main className="partners">
         <h1 className="label">The partners behind Berkeley’s founders</h1>
         <ul className="logos">
