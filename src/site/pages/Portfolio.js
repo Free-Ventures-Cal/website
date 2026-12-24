@@ -36,9 +36,9 @@ export default function Portfolio() {
       <main className="portfolio">
         <div className="next">
           <h1 className="headline">The next:</h1>
+          <PixelLogos />
           <p>Companies started by Berkeley founders.</p>
         </div>
-        <PixelLogos />
         <div className="ours">
           <h2 className="label">Our companies, batch by batch</h2>
           <div

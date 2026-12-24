@@ -9,7 +9,7 @@ const TURN = FADE * 2 + HOLD; // one logo, start to finish
 // each square fade at a slightly different moment.
 function toBlocks(image) {
   const aspect = image.width / image.height;
-  const rows = Math.round(aspect > 3 ? 17 : aspect > 1.5 ? 28 : 40);
+  const rows = Math.round(aspect > 3 ? 15 : aspect > 1.5 ? 24 : 34);
   const cols = Math.round(rows * aspect);
   const small = document.createElement("canvas");
   small.width = cols;
@@ -67,7 +67,7 @@ export default function PixelLogos() {
 
       const t = time % TURN;
       const shown = still ? 1 : Math.min(1, t / FADE, (TURN - t) / FADE);
-      const size = Math.max(2, Math.floor(Math.min((width * 0.9) / logo.cols, (height * 0.8) / logo.rows, 7)));
+      const size = Math.max(2, Math.floor(Math.min(width / logo.cols, height / logo.rows, 5)));
       const gap = size > 3 ? 1 : 0.5;
       const left = Math.round((width - logo.cols * size) / 2);
       const top = Math.round((height - logo.rows * size) / 2);

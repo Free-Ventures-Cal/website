@@ -175,26 +175,28 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 }
 .intro { max-width: 30em; margin-bottom: clamp(28px, 5vh, 46px); color: #c9c4cd; font-size: 19px; line-height: 1.45; }
 
-/* Portfolio */
+/* Portfolio: batches on the left, "The next:" and its logos on the right */
 .portfolio {
   flex: 1 1 auto;
   box-sizing: border-box;
-  display: grid;
-  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 60px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 60px;
   width: 100%;
   max-width: 1240px;
-  padding: clamp(36px, 7vh, 72px) clamp(0px, 3vw, 40px) 0;
+  padding: 24px clamp(0px, 3vw, 40px) 0;
 }
-.next { margin-bottom: clamp(28px, 5vh, 48px); }
-.next .headline { margin-bottom: 6px; }
+.next, .ours { flex: 1 1 0; min-width: 0; }
+.next { text-align: center; }
+.next .headline { max-width: none; margin-bottom: 34px; }
 .next p { color: #a39ba9; }
-.pixels { grid-area: 1 / 2 / 3 / 3; width: 100%; height: 100%; min-height: 0; }
+.pixels { display: block; width: min(320px, 100%); height: 170px; margin: 0 auto 34px; }
 
 /* The list scrolls inside the page and fades out where there is more */
 .batches {
   --top: 0px;
-  height: clamp(280px, calc(100vh - 420px), 600px);
+  height: clamp(280px, calc(100vh - 340px), 620px);
   overflow-y: auto;
   margin: 14px 0 0 -6px;
   padding: 0 18px 0 6px;
@@ -211,9 +213,10 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .companies p { margin-top: 2px; color: #c9c4cd; font-size: 18px; line-height: 1.42; }
 .tag { color: #c79be6; font-weight: 400; font-size: 16px; }
 @media (max-width: 760px) {
-  .portfolio { display: block; }
-  .next { margin-bottom: 0; }
-  .pixels { display: block; height: 190px; margin: 10px 0 22px; }
+  .portfolio { display: block; padding-top: 44px; }
+  .next { margin-bottom: 44px; }
+  .next .headline { margin-bottom: 20px; }
+  .pixels { height: 130px; margin-bottom: 20px; }
 }
 
 /* Partners */
