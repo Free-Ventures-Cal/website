@@ -242,7 +242,8 @@ export default function Skyline({ logo, onZap }) {
   const sky = useRef(null);
 
   useEffect(() => {
-    const g = city.current.getContext("2d");
+    const el = city.current;
+    const g = el.getContext("2d");
     const air = sky.current.getContext("2d");
     if (!g || !air) return undefined;
     const blocks = buildScene();
@@ -256,8 +257,8 @@ export default function Skyline({ logo, onZap }) {
     let frame;
 
     const measure = () => {
-      const width = city.current.clientWidth;
-      const height = city.current.clientHeight;
+      const width = el.clientWidth;
+      const height = el.clientHeight;
       const size = Math.max(4, Math.floor(Math.min(width / 200, (height * 0.6) / 58, 10)));
       const ground = height - (width > 640 ? 164 : 214); // just above the text
       return { width, height, size, ground, middle: Math.round(width / 2) };

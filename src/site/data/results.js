@@ -1,9 +1,5 @@
 // What the Results section on the Founders page shows. Logos are white PNGs in public/results.
-export const numbers = [
-  ["$300M+", "raised by our companies"],
-  ["100+", "companies"],
-  ["26", "batches"],
-];
+export const headline = "100+ companies from 26\u00a0batches, with over $300M raised.";
 
 export const logos = [
   {

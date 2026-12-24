@@ -1,55 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import Layout from "../Layout";
-import Logo3D from "../Logo3D";
 import { STATUS } from "../links";
 import { partners } from "../data/partners";
-import { numbers, logos } from "../data/results";
-
-const results = (
-  <div className="results">
-    <ul className="numbers">
-      {numbers.map(([number, label]) => (
-        <li key={label}>
-          <strong>{number}</strong> {label}
-        </li>
-      ))}
-    </ul>
-    <dl>
-      {logos.map(({ label, items }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            {items.map(({ name, logo, width }) => (
-              <img key={name} src={`/results/${logo}`} alt={name} style={{ width }} />
-            ))}
-          </dd>
-        </div>
-      ))}
-    </dl>
-    <Link to="/portfolio">See every company</Link>
-  </div>
-);
-
-const TOPICS = [
-  ["Results", results],
-  ["The batch", "One semester with four or five startups. We run it every spring and fall."],
-  [
-    "Every week",
-    "One-on-one mentors on Mondays. Curriculum on Wednesdays, built around what your batch needs.",
-  ],
-  ["Point person", "One or two of us on your side, for the whole batch and after it."],
-  ["Funding", "Equity-free money for your costs, and help raising from top investors."],
-  [
-    "Who we look for",
-    "Builders with something to show. At least one of you is a Berkeley student.",
-  ],
-];
+import { headline, logos } from "../data/results";
 
 const FACTS = [
+  ["Batch", "4 or 5 startups, every spring and fall"],
   ["Length", "10 to 12 weeks"],
-  ["Time", "About 5 hours a week"],
-  ["Sessions", "Mon and Wed, 6 to 8 PM"],
+  ["Time", "About 5 hours a week, Mon and Wed, 6 to 8 PM"],
   ["Equity", "We take none"],
 ];
 
@@ -64,15 +23,15 @@ const DETAILS = [
   ],
   [
     "Someone in your corner",
-    "Your point person gives honest feedback, works through problems with you and finds the right introductions.",
+    "One or two of us are your point people. They give honest feedback, work through problems with you and find the right introductions.",
   ],
   [
-    "Legal and banking help",
-    "Cooley and SVB help you incorporate, open a business account and split equity between founders.",
+    "Funding, legal and banking",
+    "Equity-free money for your costs, and help raising from top investors. Cooley and SVB help you incorporate and open an account.",
   ],
   [
-    "Any industry, any stage",
-    "Bring an MVP, a prototype or early traction. We care that you build things and know your space.",
+    "Who we look for",
+    "Builders in any industry with an MVP, a prototype or early traction. At least one of you is a Berkeley student.",
   ],
   [
     "Support after the batch",
@@ -81,43 +40,37 @@ const DETAILS = [
 ];
 
 export default function Founders() {
-  const [selected, setSelected] = useState(null);
   return (
     <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
       <main className="founders">
-        <div className="split">
-          <Logo3D />
-          <div className="copy">
-            <h1 className="label">FreeV Founders, our zero-equity accelerator</h1>
-            <ul>
-              {TOPICS.map(([name, text]) => (
-                <li key={name}>
-                  <h2>
-                    <button
-                      type="button"
-                      className="big"
-                      aria-expanded={selected === name}
-                      onClick={() => setSelected(selected === name ? null : name)}
-                    >
-                      {name}
-                    </button>
-                  </h2>
-                  {selected === name && <div className="answer appear">{text}</div>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <h2 className="supported">Supported by</h2>
-        <ul className="strip">
-          {partners.map(({ name, logo, width }) => (
-            <li key={name}>
-              <img src={`/partners/${logo}`} alt={name} style={{ width: width * 0.75 }} />
-            </li>
-          ))}
-        </ul>
+        <section className="results">
+          <h1 className="label">FreeV Founders, our zero-equity accelerator</h1>
+          <p className="headline">{headline}</p>
+          <dl>
+            {logos.map(({ label, items }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {items.map(({ name, logo, width }) => (
+                    <img
+                      key={name}
+                      src={`/results/${logo}`}
+                      alt={name}
+                      style={{ width: `calc(${width}px * var(--scale))` }}
+                    />
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Link to="/portfolio">See every company</Link>
+        </section>
         <section className="program">
           <h2 className="headline">A semester of building, with people who have done it before.</h2>
+          <p className="intro">
+            Free Ventures is a student-run nonprofit at UC Berkeley, founded in 2013. We help student
+            founders turn research, side projects and early products into companies.
+          </p>
           <dl className="facts">
             {FACTS.map(([label, value]) => (
               <div key={label}>
@@ -135,6 +88,14 @@ export default function Founders() {
             ))}
           </ul>
         </section>
+        <h2 className="supported">Supported by</h2>
+        <ul className="strip">
+          {partners.map(({ name, logo, width }) => (
+            <li key={name}>
+              <img src={`/partners/${logo}`} alt={name} style={{ width: width * 0.75 }} />
+            </li>
+          ))}
+        </ul>
       </main>
     </Layout>
   );
