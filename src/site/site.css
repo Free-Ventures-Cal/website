@@ -93,9 +93,8 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .logo3d-full { position: absolute; inset: 0; }
 .logo3d-full canvas { touch-action: none; }
 
-/* Incubations: the skyline stands just above the text */
-.skyline { position: absolute; left: 0; bottom: 164px; width: 100%; height: 60%; }
-@media (max-width: 640px) { .skyline { bottom: 214px; } }
+/* Incubations: the skyline sits behind the logo and lets drags through */
+.skyline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Shared text */
 .label { color: #c9c4cd; font-size: 18px; }
