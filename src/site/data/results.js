@@ -8,7 +8,6 @@ export const logos = [
     items: [
       { name: "Y Combinator", logo: "ycombinator.png", width: 96 },
       { name: "Andreessen Horowitz", logo: "a16z.png", width: 77 },
-      { name: "Thrive Capital", logo: "thrive.png", width: 112 },
       { name: "Accel", logo: "accel.png", width: 72 },
       { name: "Conviction", logo: "conviction.png", width: 98 },
       { name: "Greylock", logo: "greylock.png", width: 118 },
