@@ -2,7 +2,7 @@
 
 | To change | Edit |
 | --- | --- |
-| Application links and "applications open" lines | `src/site/links.js` |
+| Application links, social links and "applications open" lines | `src/site/links.js` |
 | Batches and companies | `src/site/data/companies.js` |
 | "The next:" logos on Portfolio | `src/site/data/berkeleyFounders.js`, with a white SVG in `public/berkeley` |
 | Team and alumni | `src/site/data/team.js`, with a square photo in `public/people` |

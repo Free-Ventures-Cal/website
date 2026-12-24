@@ -102,6 +102,12 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .skyline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Shared text */
+.socials { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; }
+.info .socials { justify-content: center; font-size: 15px; }
+.info .socials a { color: #a39ba9; }
+.info .socials a:hover { color: #fff; }
+.sheet .follow { margin: clamp(44px, 8vh, 72px) 0 6px; }
 .label { color: #c9c4cd; font-size: 18px; }
 .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 28px 40px; }
 .points.four { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 28px 36px; }
@@ -214,8 +220,13 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .batches::after { content: ""; display: block; height: 110px; }
 .batches .big { padding: 7px 0; line-height: 1.2; }
 .companies { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 20px 60px; margin: 6px 0 28px; }
-.companies h4 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-weight: 500; font-size: 20px; }
+.companies h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-weight: 500; font-size: 20px; }
 .companies p { margin-top: 2px; color: #c9c4cd; font-size: 18px; line-height: 1.42; }
+.companies .from { color: #8a828f; font-size: 16px; }
+.views { display: flex; gap: 28px; margin-bottom: 10px; }
+.views button { min-height: 44px; color: #8a828f; font-size: 18px; text-underline-offset: 7px; }
+.views button:hover { color: #fff; }
+.views button[aria-pressed="true"] { color: #fff; text-decoration: underline 1px #b04de8; }
 .tag { color: #c79be6; font-weight: 400; font-size: 16px; }
 @media (max-width: 760px) {
   .portfolio { display: block; padding-top: 44px; }

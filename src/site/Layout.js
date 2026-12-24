@@ -51,6 +51,16 @@ export function Menu() {
   );
 }
 
+export function Socials() {
+  return (
+    <p className="socials">
+      <Out href={LINKS.linkedin}>LinkedIn</Out>
+      <Out href={LINKS.x}>X</Out>
+      <Out href={LINKS.instagram}>Instagram</Out>
+    </p>
+  );
+}
+
 // Every page: clock on top, the page, then the menu, which stays at the bottom of the screen.
 // The landing page sets menu={false} and shows it behind its INFO button instead.
 export default function Layout({ title, note, action, menu = true, children }) {

@@ -1,5 +1,5 @@
 import React from "react";
-import Layout from "../Layout";
+import Layout, { Socials } from "../Layout";
 import { team } from "../data/team";
 
 // The exec team is the Directors group in data/team.js.
@@ -23,6 +23,8 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        <h2 className="group follow">Follow us</h2>
+        <Socials />
       </main>
     </Layout>
   );

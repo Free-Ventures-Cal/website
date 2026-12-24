@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Layout, { Menu } from "../Layout";
+import Layout, { Menu, Socials } from "../Layout";
 import Logo3D from "../Logo3D";
 
 export default function Home() {
@@ -11,6 +11,7 @@ export default function Home() {
         accelerator.
       </p>
       <Menu />
+      <Socials />
     </div>
   ) : (
     <h1 className="caps">Free Ventures</h1>

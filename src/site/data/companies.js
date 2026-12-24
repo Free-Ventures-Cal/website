@@ -1,4 +1,5 @@
-// Every batch, newest first. "tag" (such as a raise or acquisition) and "url" are optional.
+// Every batch, newest first. "tag" (such as an accelerator) and "url" are optional. For an exit,
+// add acquired: ["Buyer", year] and the company also shows under Exits.
 export const batches = [
   {
     name: "Fall 2026",
@@ -172,7 +173,7 @@ export const batches = [
   {
     name: "Fall 2017",
     companies: [
-      { name: "Onederful", line: "Real-time insurance checks for dental offices.", tag: "YC Winter 2018, Acquired", url: "https://www.onederful.co" },
+      { name: "Onederful", line: "Real-time insurance checks for dental offices.", tag: "YC Winter 2018", acquired: ["Vyne Dental", 2021], url: "https://www.onederful.co" },
       { name: "DataAgora", line: "A marketplace where people can sell their own data.", url: "https://dataagora.com/" },
       { name: "Fiat Lux Labs", line: "A cheaper way to make a chemical used in cancer diagnosis." },
       { name: "Bungalo", line: "A safer way for students to find housing and subletters." },
@@ -195,7 +196,7 @@ export const batches = [
   {
     name: "Fall 2016",
     companies: [
-      { name: "Pantheon VR", line: "3D modeling and animation inside virtual reality.", tag: "YC Summer 2017, Acquired" },
+      { name: "Pantheon VR", line: "3D modeling and animation inside virtual reality.", tag: "YC Winter 2017", acquired: ["Ubiquity6", 2019] },
       { name: "Iota Labs", line: "Dot, a physical push notification for your phone.", tag: "Kickstarter" },
       { name: "ChannelTime.tv", line: "Video sharing where viewers support creators directly." },
       { name: "Homeslice", line: "Fractional home buying with like-minded people." },
@@ -206,7 +207,7 @@ export const batches = [
   {
     name: "Spring 2016",
     companies: [
-      { name: "Distributed Systems", line: "A decentralized identity platform.", tag: "Acquired by Coinbase" },
+      { name: "Distributed Systems", line: "A decentralized identity platform.", acquired: ["Coinbase", 2018] },
       { name: "Opthrift", line: "A personal shopper for like-new, high-end goods." },
       { name: "Photon", line: "Shading reports for solar installers, from a smartphone.", url: "https://www.tryphoton.com/" },
       { name: "TileWorks", line: "Warehouses without the aisles and forklifts." },
@@ -218,7 +219,7 @@ export const batches = [
     companies: [
       { name: "Lifted", line: "An iPad app for special education teachers and therapists." },
       { name: "Thera", line: "Anonymous, confidential support for survivors of sexual assault." },
-      { name: "Wildfire", line: "Crowdsourced local safety alerts.", tag: "YC Summer 2017, Acquired", url: "https://www.getwildfire.com/" },
+      { name: "Wildfire", line: "Crowdsourced local safety alerts.", tag: "YC Summer 2017", acquired: ["Opendoor", 2021], url: "https://www.getwildfire.com/" },
       { name: "Nom Nom", line: "A marketplace for home-cooked local food." },
       { name: "Sigma Sports", line: "A wearable that helps coaches monitor training." },
       { name: "Smart Notes", line: "An interactive notebook for STEM students." },
@@ -229,7 +230,7 @@ export const batches = [
     companies: [
       { name: "C. Light Technologies", line: "Eye-movement diagnostics for neurological disease." },
       { name: "Improving Outcomes", line: "Tracks how patients do after they leave the hospital." },
-      { name: "Blitz E-Sports", line: "Esports media and automated coaching.", tag: "YC Summer 2015, Acquired" },
+      { name: "Blitz E-Sports", line: "Esports media and automated coaching.", tag: "YC Summer 2015", acquired: ["Discord", 2018] },
       { name: "Rooster", line: "Sharing and borrowing between neighbors.", url: "https://therooster.co/" },
       { name: "Wist", line: "Remote restaurant waitlists with predicted wait times." },
       { name: "Zypper", line: "Faster purchasing for large companies." },
@@ -258,3 +259,11 @@ export const batches = [
     ],
   },
 ];
+
+// The order companies appear in under Exits. Any others follow, newest batch first.
+const FIRST = ["Distributed Systems", "Blitz E-Sports", "Wildfire"];
+const rank = ({ name }) => (FIRST.includes(name) ? FIRST.indexOf(name) : FIRST.length);
+export const exits = batches
+  .flatMap((batch) => batch.companies.map((company) => ({ ...company, batch: batch.name })))
+  .filter((company) => company.acquired)
+  .sort((a, b) => rank(a) - rank(b));
