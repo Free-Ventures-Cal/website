@@ -17,7 +17,7 @@ export default function Partners() {
         <h1 className="label">The partners behind Berkeley’s founders</h1>
         <ul className="logos">
           {partners.map(({ name, logo, width, url }) => {
-            const image = <img src={`/partners/${logo}`} alt={name} style={{ width }} />;
+            const image = <img src={`${process.env.PUBLIC_URL}/partners/${logo}`} alt={name} style={{ width }} />;
             return <li key={name}>{url ? <Out href={url}>{image}</Out> : image}</li>;
           })}
         </ul>

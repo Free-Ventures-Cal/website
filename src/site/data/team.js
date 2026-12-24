@@ -101,4 +101,4 @@ export const alumni = [
 ];
 
 export const photo = (name) =>
-  `/people/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
+  `${process.env.PUBLIC_URL}/people/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;

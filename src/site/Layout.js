@@ -29,7 +29,7 @@ function Clock() {
     <header className="top">
       <span>{date}</span>
       <Link to="/" className="wordmark">
-        <img src="/wordmark.png" alt="Free Ventures, home" width="592" height="81" />
+        <img src={`${process.env.PUBLIC_URL}/wordmark.png`} alt="Free Ventures, home" width="592" height="81" />
       </Link>
       <span className="time">{time} PT</span>
     </header>

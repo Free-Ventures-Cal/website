@@ -43,7 +43,7 @@ export default function PixelLogos() {
       image.onload = () => {
         logos[i] = toBlocks(image);
       };
-      image.src = `/berkeley/${logo}`;
+      image.src = `${process.env.PUBLIC_URL}/berkeley/${logo}`;
     });
     let began = null;
     let frame;

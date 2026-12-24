@@ -14,7 +14,7 @@ import "./site/site.css";
 // Old addresses such as /program are redirected in public/_redirects.
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
       <Switch>
         <Route exact path="/" component={Home} />
         <Route exact path="/founders" component={Founders} />

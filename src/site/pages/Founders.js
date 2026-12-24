@@ -54,7 +54,7 @@ export default function Founders() {
                   {items.map(({ name, logo, width }) => (
                     <img
                       key={name}
-                      src={`/results/${logo}`}
+                      src={`${process.env.PUBLIC_URL}/results/${logo}`}
                       alt={name}
                       style={{ width: `calc(${width}px * var(--scale))` }}
                     />
@@ -93,7 +93,7 @@ export default function Founders() {
         <ul className="strip">
           {partners.map(({ name, logo, width }) => (
             <li key={name}>
-              <img src={`/partners/${logo}`} alt={name} style={{ width: width * 0.75 }} />
+              <img src={`${process.env.PUBLIC_URL}/partners/${logo}`} alt={name} style={{ width: width * 0.75 }} />
             </li>
           ))}
         </ul>
