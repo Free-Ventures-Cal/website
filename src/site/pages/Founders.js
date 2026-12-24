@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import Layout, { Out } from "../Layout";
+import Layout from "../Layout";
 import Logo3D from "../Logo3D";
-import { LINKS, STATUS } from "../links";
+import { STATUS } from "../links";
 import { partners } from "../data/partners";
 
 const RESULTS = [
@@ -44,11 +44,7 @@ const TOPICS = [
 export default function Founders() {
   const [selected, setSelected] = useState("Results");
   return (
-    <Layout
-      title="Founders"
-      note={<p className="centered">{STATUS.founders}</p>}
-      action={<Out href={LINKS.founderForm}>Apply</Out>}
-    >
+    <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
       <main className="split">
         <Logo3D />
         <div className="copy">

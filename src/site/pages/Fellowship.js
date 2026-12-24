@@ -21,7 +21,7 @@ export default function Fellowship() {
     <Layout
       title="Fellowship"
       note={<p className="centered">{STATUS.fellowship}</p>}
-      action={<Out href={LINKS.fellowshipForm}>Apply</Out>}
+      action={<Out href={LINKS.fellowshipForm}>Apply to the fellowship</Out>}
     >
       <main className="split wide">
         <Logo3D />

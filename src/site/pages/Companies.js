@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import Layout, { Out } from "../Layout";
 import Logo3D from "../Logo3D";
-import { LINKS } from "../links";
 import { batches } from "../data/companies";
 
 function Batch({ name, companies }) {
@@ -33,7 +32,7 @@ function Batch({ name, companies }) {
 export default function Companies() {
   const [scrolled, setScrolled] = useState(false);
   return (
-    <Layout title="Companies" action={<Out href={LINKS.founderForm}>Apply</Out>}>
+    <Layout title="Companies">
       <main className="split wide">
         <Logo3D />
         <div className="copy">

@@ -36,9 +36,8 @@ function Clock() {
   );
 }
 
-// Every page: clock on top, the page, then its links. "Info" swaps the links for the menu.
+// Every page: clock on top, the page, then the menu, which stays at the bottom of the screen.
 export default function Layout({ title, note, action, children }) {
-  const [open, setOpen] = useState(false);
   useEffect(() => {
     document.title = title ? `${title} | Free Ventures` : "Free Ventures";
     window.scrollTo(0, 0);
@@ -48,28 +47,22 @@ export default function Layout({ title, note, action, children }) {
     <div className="page">
       <Clock />
       {children}
-      <footer className="bottom">
-        {open ? (
-          <nav className="menu appear" aria-label="Main">
-            {MENU.map((name) => (
-              <NavLink key={name} to={`/${name.toLowerCase()}`} activeClassName="here">
-                {name}
-              </NavLink>
-            ))}
-            <Out href={LINKS.founderForm} className="apply">
-              Apply
-            </Out>
-          </nav>
-        ) : (
-          note
-        )}
-        <div className="actions">
-          {!open && action}
-          <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Close" : "Info"}
-          </button>
+      {(note || action) && (
+        <div className="bottom">
+          {note}
+          {action}
         </div>
-      </footer>
+      )}
+      <nav className="menu" aria-label="Main">
+        {MENU.map((name) => (
+          <NavLink key={name} to={`/${name.toLowerCase()}`} activeClassName="here">
+            {name}
+          </NavLink>
+        ))}
+        <Out href={LINKS.founderForm} className="apply">
+          Apply
+        </Out>
+      </nav>
     </div>
   );
 }

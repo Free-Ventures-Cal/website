@@ -4,7 +4,8 @@ import { OUTLINE } from "./data/logoOutline";
 const DEPTH = 27; // half the thickness of the V
 const TILT = -0.16; // resting tilt
 const START = -0.62; // starting angle
-const SECONDS_PER_TURN = 16;
+const SECONDS_PER_TURN = 28;
+const DRAG_SPEED = 0.005; // how far it turns for each pixel dragged
 const LAYERS = 9; // outlines in the wireframe version
 const SOLID = [146, 56, 207]; // #9238cf
 const WIRE = [176, 77, 232]; // #b04de8
@@ -149,9 +150,8 @@ export default function Logo3D({ full = false, wire = false }) {
     let tilt = TILT;
     let time = 0;
     let last = 0;
-    let spin = 0; // extra speed left over from a drag, sideways and up or down
-    let flip = 0;
     let drag = null;
+    let held = false; // once someone turns it, it stays where they left it
     let frame;
 
     const draw = () => {
@@ -166,8 +166,8 @@ export default function Logo3D({ full = false, wire = false }) {
       }
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       g.clearRect(0, 0, width, height);
-      const tall = full ? height * 0.26 : Math.max(height * 0.3, 110);
-      const scale = Math.min((width * 0.5) / 234, tall / 190);
+      const tall = full ? height * 0.18 : Math.max(height * 0.21, 85);
+      const scale = Math.min((width * 0.36) / 234, tall / 190);
       const view = camera(width, height, angle, tilt, time, scale);
       if (wire) drawWire(g, view, time);
       else drawSolid(g, view, scale);
@@ -176,14 +176,7 @@ export default function Logo3D({ full = false, wire = false }) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       time += dt;
-      if (!drag) {
-        angle += dt * ((2 * Math.PI) / SECONDS_PER_TURN + spin);
-        spin *= Math.exp(-dt * 1.8);
-        // Coast after a flick, then ease back to the nearest upright position.
-        const upright = TILT + 2 * Math.PI * Math.round((tilt - TILT) / (2 * Math.PI));
-        tilt += dt * (flip + (upright - tilt) * 0.8);
-        flip *= Math.exp(-dt * 1.8);
-      }
+      if (!held) angle += (dt * 2 * Math.PI) / SECONDS_PER_TURN;
       draw();
       frame = requestAnimationFrame(tick);
     };
@@ -196,19 +189,15 @@ export default function Logo3D({ full = false, wire = false }) {
     const down = (e) => {
       // Upside down, sideways drags reverse so the logo still follows the pointer.
       drag = { x: e.clientX, y: e.clientY, side: Math.cos(tilt) < 0 ? -1 : 1 };
-      spin = flip = 0;
       el.setPointerCapture(e.pointerId);
     };
     const move = (e) => {
       if (!drag) return;
-      const turn = (e.clientX - drag.x) * 0.01 * drag.side;
-      const roll = (drag.y - e.clientY) * 0.01;
+      held = true;
+      angle += (e.clientX - drag.x) * DRAG_SPEED * drag.side;
+      tilt += (drag.y - e.clientY) * DRAG_SPEED;
       drag.x = e.clientX;
       drag.y = e.clientY;
-      angle += turn;
-      tilt += roll;
-      spin = turn * 60;
-      flip = roll * 60;
       draw();
     };
     const up = () => {
