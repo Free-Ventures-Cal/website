@@ -1,16 +1,27 @@
-import React from "react";
-import Layout from "../Layout";
+import React, { useState } from "react";
+import Layout, { Menu } from "../Layout";
 import Logo3D from "../Logo3D";
 
 export default function Home() {
-  const line = (
-    <h1 className="tagline">
-      Free Ventures supports and builds alongside Berkeley’s best founders. We’re a zero-equity
-      accelerator.
-    </h1>
+  const [open, setOpen] = useState(false);
+  const note = open ? (
+    <div className="info appear">
+      <p>
+        Free Ventures supports and builds alongside Berkeley’s best founders. We’re a zero-equity
+        accelerator.
+      </p>
+      <Menu />
+    </div>
+  ) : (
+    <h1 className="caps">Free Ventures</h1>
+  );
+  const button = (
+    <button type="button" className="link caps" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {open ? "Close" : "Info"}
+    </button>
   );
   return (
-    <Layout note={line}>
+    <Layout menu={false} note={note} action={button}>
       <Logo3D full />
     </Layout>
   );

@@ -151,7 +151,6 @@ export default function Logo3D({ full = false, wire = false }) {
     let time = 0;
     let last = 0;
     let drag = null;
-    let held = false; // once someone turns it, it stays where they left it
     let frame;
 
     const draw = () => {
@@ -176,7 +175,8 @@ export default function Logo3D({ full = false, wire = false }) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       time += dt;
-      if (!held) angle += (dt * 2 * Math.PI) / SECONDS_PER_TURN;
+      // Turns on its own except during a drag, and keeps the tilt it was left at.
+      if (!drag) angle += (dt * 2 * Math.PI) / SECONDS_PER_TURN;
       draw();
       frame = requestAnimationFrame(tick);
     };
@@ -193,7 +193,6 @@ export default function Logo3D({ full = false, wire = false }) {
     };
     const move = (e) => {
       if (!drag) return;
-      held = true;
       angle += (e.clientX - drag.x) * DRAG_SPEED * drag.side;
       tilt += (drag.y - e.clientY) * DRAG_SPEED;
       drag.x = e.clientX;

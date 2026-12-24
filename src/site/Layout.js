@@ -36,8 +36,24 @@ function Clock() {
   );
 }
 
+export function Menu() {
+  return (
+    <nav className="menu" aria-label="Main">
+      {MENU.map((name) => (
+        <NavLink key={name} to={`/${name.toLowerCase()}`} activeClassName="here">
+          {name}
+        </NavLink>
+      ))}
+      <Out href={LINKS.founderForm} className="apply">
+        Apply
+      </Out>
+    </nav>
+  );
+}
+
 // Every page: clock on top, the page, then the menu, which stays at the bottom of the screen.
-export default function Layout({ title, note, action, children }) {
+// The landing page sets menu={false} and shows it behind its INFO button instead.
+export default function Layout({ title, note, action, menu = true, children }) {
   useEffect(() => {
     document.title = title ? `${title} | Free Ventures` : "Free Ventures";
     window.scrollTo(0, 0);
@@ -53,16 +69,7 @@ export default function Layout({ title, note, action, children }) {
           {action}
         </div>
       )}
-      <nav className="menu" aria-label="Main">
-        {MENU.map((name) => (
-          <NavLink key={name} to={`/${name.toLowerCase()}`} activeClassName="here">
-            {name}
-          </NavLink>
-        ))}
-        <Out href={LINKS.founderForm} className="apply">
-          Apply
-        </Out>
-      </nav>
+      {menu && <Menu />}
     </div>
   );
 }
