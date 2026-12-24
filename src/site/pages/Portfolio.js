@@ -29,10 +29,10 @@ function Batch({ name, companies }) {
   );
 }
 
-export default function Companies() {
+export default function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
   return (
-    <Layout title="Companies">
+    <Layout title="Portfolio">
       <main className="split wide">
         <Logo3D />
         <div className="copy">

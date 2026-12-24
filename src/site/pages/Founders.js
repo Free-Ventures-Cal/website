@@ -22,7 +22,7 @@ const results = (
         </div>
       ))}
     </dl>
-    <Link to="/companies">See every company</Link>
+    <Link to="/portfolio">See every company</Link>
   </div>
 );
 

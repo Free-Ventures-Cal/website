@@ -2,7 +2,6 @@ https://freev.netlify.com/* https://www.freeventures.org/:splat 301!
 
 # Old addresses
 /apply        https://forms.gle/Z4MtgBDPSNSmUBADA  302
-/portfolio    /companies  301
 /program      /founders   301
 /fairinfo     /partners   302
 /eir          /           302
@@ -12,7 +11,7 @@ https://freev.netlify.com/* https://www.freeventures.org/:splat 301!
 # Pages
 /founders     /index.html  200
 /fellowship   /index.html  200
-/companies    /index.html  200
+/portfolio    /index.html  200
 /incubations  /index.html  200
 /team         /index.html  200
 /partners     /index.html  200
