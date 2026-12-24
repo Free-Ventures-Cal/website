@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../Layout";
 import Logo3D from "../Logo3D";
+import Skyline from "../Skyline";
 
 export default function Incubations() {
   const note = (
@@ -11,6 +12,7 @@ export default function Incubations() {
   );
   return (
     <Layout title="Incubations" note={note}>
+      <Skyline />
       <Logo3D full wire />
     </Layout>
   );
