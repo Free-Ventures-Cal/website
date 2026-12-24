@@ -7,6 +7,7 @@ import Portfolio from "./site/pages/Portfolio";
 import Incubations from "./site/pages/Incubations";
 import Team from "./site/pages/Team";
 import Partners from "./site/pages/Partners";
+import Contact from "./site/pages/Contact";
 import NotFound from "./site/pages/NotFound";
 import "./site/site.css";
 
@@ -22,6 +23,7 @@ export default function App() {
         <Route exact path="/incubations" component={Incubations} />
         <Route exact path="/team" component={Team} />
         <Route exact path="/partners" component={Partners} />
+        <Route exact path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>
     </BrowserRouter>

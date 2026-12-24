@@ -47,7 +47,7 @@ export default function Founders() {
           <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
           <p className="summary">{summary}</p>
           <dl>
-            {logos.map(({ label, items }) => (
+            {logos.map(({ label, items, more }) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>
@@ -59,6 +59,7 @@ export default function Founders() {
                       style={{ width: `calc(${width}px * var(--scale))` }}
                     />
                   ))}
+                  {more && <span className="more">and more</span>}
                 </dd>
               </div>
             ))}

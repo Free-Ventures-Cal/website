@@ -72,7 +72,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .menu a:hover, .menu a.here { color: #fff; }
 .menu a.apply { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 640px) {
-  .menu { gap: 0 16px; padding-bottom: 6px; font-size: 12.5px; letter-spacing: 0.03em; }
+  .menu { gap: 0 14px; padding-bottom: 6px; font-size: 12.5px; letter-spacing: 0.03em; }
   .menu a { min-height: 40px; }
 }
 .link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -145,11 +145,12 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   text-align: center;
 }
 .results .headline { max-width: 16em; margin: 0 0 16px; }
+.more { color: #c9c4cd; font-size: 18px; }
 .summary { margin-bottom: clamp(34px, 6vh, 58px); color: #c9c4cd; font-size: 20px; text-wrap: balance; }
 .results dl { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(28px, 4.5vh, 44px) 84px; }
 .results dl > :first-child { flex: 1 0 100%; }
 .results dt { margin-bottom: 18px; color: #a39ba9; font-size: 15px; }
-.results dd { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 48px; max-width: 760px; margin: 0 auto; }
+.results dd { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px 42px; max-width: 920px; margin: 0 auto; }
 .results a { display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(24px, 4vh, 40px); }
 .program { box-sizing: border-box; width: 100%; max-width: 1240px; padding: clamp(40px, 6vh, 70px) clamp(0px, 3vw, 40px) clamp(56px, 9vh, 90px); }
 .program .headline { max-width: 17em; }
@@ -165,7 +166,20 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   .results dd { gap: 20px 28px; }
 }
 
-/* Fellowship */
+/* Fellowship and Contact */
+.sheet { box-sizing: border-box; width: 100%; max-width: 1240px; padding: clamp(48px, 9vh, 96px) clamp(0px, 3vw, 40px) clamp(40px, 7vh, 72px); }
+.sheet .label { margin-bottom: 14px; }
+.sheet .facts { margin: 0 0 clamp(48px, 8vh, 76px); }
+.sheet .group { margin-bottom: 22px; }
+.sheet section + section { margin-top: clamp(48px, 8vh, 76px); }
+.project { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px 60px; }
+.project p { color: #c9c4cd; font-size: 19px; line-height: 1.5; }
+.exec { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 44px 60px; margin-top: clamp(36px, 7vh, 64px); }
+.exec h2 { font-size: 20px; font-weight: 500; line-height: 1.35; }
+.exec p { color: #a39ba9; }
+.exec a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 4px; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em; }
+.exec a:hover { color: #c98bf0; }
+
 .headline {
   max-width: 14em;
   margin-bottom: 16px;
