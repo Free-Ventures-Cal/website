@@ -1,9 +1,7 @@
 import React from "react";
 import Layout, { Out } from "../Layout";
 import Logo3D from "../Logo3D";
-import { LINKS } from "../links";
-
-const STATUS = "Fall 2026 applications are closed. Use the form to hear about a future semester.";
+import { LINKS, STATUS } from "../links";
 
 const PARTS = [
   ["Shadow founders", "Sit in on weekly sessions between our team and batch companies."],
@@ -22,7 +20,7 @@ export default function Fellowship() {
   return (
     <Layout
       title="Fellowship"
-      note={<p className="centered">{STATUS}</p>}
+      note={<p className="centered">{STATUS.fellowship}</p>}
       action={<Out href={LINKS.fellowshipForm}>Apply</Out>}
     >
       <main className="split wide">

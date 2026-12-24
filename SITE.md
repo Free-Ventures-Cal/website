@@ -2,7 +2,7 @@
 
 | To change | Edit |
 | --- | --- |
-| Application links and partner email | `src/site/links.js` |
+| Application links, "applications open" lines and partner email | `src/site/links.js` |
 | Batches and companies | `src/site/data/companies.js` |
 | Team and alumni | `src/site/data/team.js`, with a square photo in `public/people` |
 | Partner logos | `src/site/data/partners.js`, with a white PNG in `public/partners` |

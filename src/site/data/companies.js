@@ -1,6 +1,16 @@
 // Every batch, newest first. "tag" (such as a raise or acquisition) and "url" are optional.
 export const batches = [
   {
+    name: "Fall 2026",
+    companies: [
+      { name: "Axiome", line: "AI that finds ship engine faults early and lines up the repair.", tag: "a16z speedrun", url: "https://www.withaxiome.com/" },
+      { name: "Ctrl Tower", line: "Monitors AI agents and blocks risky actions as they happen.", url: "https://www.ctrltower.org/" },
+      { name: "Markout", line: "Predicts the time and computing power each chip-design job needs.", tag: "PearX Winter 2027", url: "https://markout.ai/" },
+      { name: "Robinline", line: "AI staff that answer calls, book jobs and take payments for cleaning companies.", url: "https://www.robinline.com/" },
+      { name: "Tollens", line: "Pays scientists for unpublished lab results that AI can learn from.", tag: "YC Winter 2027", url: "https://tollens.si/" },
+    ],
+  },
+  {
     name: "Spring 2026",
     companies: [
       { name: "CentralComs", line: "Fills rental vacancies faster by automating leasing from lead to signed tenant.", tag: "YC Spring 2026", url: "https://centralcoms.com/waitlist" },
