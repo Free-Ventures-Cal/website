@@ -20,6 +20,11 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .appear { animation: appear 0.3s ease-out; }
 @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
 
+/* Pages fade out quickly, then the next one fades in */
+.page > *:not(.top):not(.menu), .whole .menu { animation: page-in 0.45s ease-out; }
+.leaving .page > *:not(.top):not(.menu), .leaving.whole .menu { animation: none; opacity: 0; transition: opacity 0.2s ease-in; }
+@keyframes page-in { from { opacity: 0; } }
+
 /* Page frame */
 .page {
   position: relative;
@@ -287,7 +292,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .run .role { margin-top: 2px; font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .appear, .run { animation: none; }
+  .appear, .run, .page > *:not(.top):not(.menu), .whole .menu { animation: none; }
   .rail { overflow-x: auto; }
   .pause { display: none; }
 }
