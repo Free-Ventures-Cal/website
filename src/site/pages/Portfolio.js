@@ -1,35 +1,7 @@
 import React, { useState } from "react";
 import Layout, { Out } from "../Layout";
+import PixelLogos from "../PixelLogos";
 import { batches } from "../data/companies";
-import { berkeleyFounders } from "../data/berkeleyFounders";
-
-// "The next:" stays put while the logos slide past it. The list is drawn twice so it loops.
-function TheNext() {
-  const [paused, setPaused] = useState(false);
-  return (
-    <section className={paused ? "next paused" : "next"} aria-label="The next">
-      <h1 className="headline">The next:</h1>
-      <div className="rail">
-        <div className="run">
-          {[false, true].map((copy) => (
-            <ul key={String(copy)} aria-hidden={copy}>
-              {berkeleyFounders.map(({ name, logo, height, wordmark }) => (
-                <li key={name}>
-                  <img src={`/berkeley/${logo}`} alt={wordmark ? name : ""} style={{ height }} />
-                  {!wordmark && name}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-      <p>All started by Berkeley founders.</p>
-      <button type="button" className="link pause" onClick={() => setPaused(!paused)}>
-        {paused ? "Play" : "Pause"}
-      </button>
-    </section>
-  );
-}
 
 function Batch({ name, companies }) {
   const [open, setOpen] = useState(false);
@@ -62,18 +34,24 @@ export default function Portfolio() {
   return (
     <Layout title="Portfolio">
       <main className="portfolio">
-        <TheNext />
-        <h2 className="label">Our companies, batch by batch</h2>
-        <div
-          className={scrolled ? "batches scrolled" : "batches"}
-          onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}
-          role="region"
-          aria-label="Batches, newest first"
-          tabIndex={0}
-        >
-          {batches.map((batch) => (
-            <Batch key={batch.name} {...batch} />
-          ))}
+        <div className="next">
+          <h1 className="headline">The next:</h1>
+          <p>Companies started by Berkeley founders.</p>
+        </div>
+        <PixelLogos />
+        <div className="ours">
+          <h2 className="label">Our companies, batch by batch</h2>
+          <div
+            className={scrolled ? "batches scrolled" : "batches"}
+            onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}
+            role="region"
+            aria-label="Batches, newest first"
+            tabIndex={0}
+          >
+            {batches.map((batch) => (
+              <Batch key={batch.name} {...batch} />
+            ))}
+          </div>
         </div>
       </main>
     </Layout>
