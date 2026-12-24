@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { LINKS } from "./links";
 
-const MENU = ["Founders", "Team", "Portfolio", "Incubations", "Partners"];
+const MENU = ["Founders", "Team", "Portfolio", "Fellowship", "Incubations", "Partners"];
 
 export function Out({ href, children, ...rest }) {
   return (
