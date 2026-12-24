@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Layout from "../Layout";
 import { STATUS } from "../links";
 import { partners } from "../data/partners";
-import { headline, logos } from "../data/results";
+import { summary, logos } from "../data/results";
 
 const FACTS = [
   ["Batch", "4 or 5 startups, every spring and fall"],
@@ -44,8 +44,8 @@ export default function Founders() {
     <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
       <main className="founders">
         <section className="results">
-          <h1 className="label">FreeV Founders, our zero-equity accelerator</h1>
-          <p className="headline">{headline}</p>
+          <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
+          <p className="summary">{summary}</p>
           <dl>
             {logos.map(({ label, items }) => (
               <div key={label}>

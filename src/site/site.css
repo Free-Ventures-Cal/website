@@ -144,7 +144,8 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   padding: 40px 0 30px;
   text-align: center;
 }
-.results .headline { max-width: 16em; margin: 14px 0 clamp(32px, 5.5vh, 54px); }
+.results .headline { max-width: 16em; margin: 0 0 16px; }
+.summary { margin-bottom: clamp(34px, 6vh, 58px); color: #c9c4cd; font-size: 20px; text-wrap: balance; }
 .results dl { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(28px, 4.5vh, 44px) 84px; }
 .results dl > :first-child { flex: 1 0 100%; }
 .results dt { margin-bottom: 18px; color: #a39ba9; font-size: 15px; }
