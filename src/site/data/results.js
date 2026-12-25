@@ -39,3 +39,14 @@ export const logos = [
     ],
   },
 ];
+
+// Articles about Free Ventures, its founders and its companies. Logos are white PNGs in public/press.
+export const press = [
+  { name: "Wired", logo: "wired.png", width: 110, url: "https://www.wired.com/story/the-college-kids-doing-what-twitter-wont/" },
+  { name: "TechCrunch", logo: "tc.png", width: 46, url: "https://techcrunch.com/2016/04/18/meet-vc-jeremy-fiance-uc-berkeleys-24-year-old-superconnector/" },
+  { name: "HuffPost", logo: "huffpost.png", width: 180, url: "https://www.huffingtonpost.com/rawan-abushaban/wildfire-app-alerts-users_b_9287408.html" },
+  { name: "Forbes", logo: "forbes.png", width: 88, url: "https://www.forbes.com/pictures/lmh45edlmk/30-under-30-education/" },
+  { name: "Mic", logo: "mic.png", width: 62, url: "https://www.mic.com/articles/112886/a-pair-of-entrepreneurs-want-to-make-sure-every-woman-gets-the-pleasure-she-deserves" },
+  { name: "Medium", logo: "medium.png", width: 114, url: "https://medium.com/@robhat/identifying-propaganda-bots-on-twitter-5240e7cb81a9" },
+  { name: "Recode", logo: "recode.png", width: 92, url: "https://www.vox.com/2015/5/7/11562380/searching-for-the-next-stanford-silicon-valley-turns-its-eyes-to" },
+];

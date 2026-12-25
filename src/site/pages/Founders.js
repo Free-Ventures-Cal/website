@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Layout from "../Layout";
+import Layout, { Out } from "../Layout";
 import { STATUS } from "../links";
 import { partners } from "../data/partners";
-import { summary, logos } from "../data/results";
+import { summary, logos, press } from "../data/results";
 
 const FACTS = [
   ["Batch", "4 or 5 startups, every spring and fall"],
@@ -66,6 +66,16 @@ export default function Founders() {
           </dl>
           <Link to="/portfolio">See every company</Link>
         </section>
+        <h2 className="supported">Free Ventures and our founders in the news</h2>
+        <ul className="strip press">
+          {press.map(({ name, logo, width, url }) => (
+            <li key={name}>
+              <Out href={url}>
+                <img src={`${process.env.PUBLIC_URL}/press/${logo}`} alt={`${name} article`} style={{ width }} />
+              </Out>
+            </li>
+          ))}
+        </ul>
         <section className="program">
           <h2 className="headline">A semester of building, with people who have done it before.</h2>
           <p className="intro">
