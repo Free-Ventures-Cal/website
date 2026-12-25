@@ -1,7 +1,7 @@
 import React from "react";
 import Layout from "../Layout";
-import { Facts, Rows, Section } from "../Sections";
-import { STATUS } from "../links";
+import { Facts, Header, Rows, Section } from "../Sections";
+import { LINKS, STATUS } from "../links";
 
 const FACTS = [
   ["Length", "6 weeks"],
@@ -38,13 +38,16 @@ const PERKS = [
 
 export default function Fellowship() {
   return (
-    <Layout title="Fellowship" note={<p className="centered">{STATUS.fellowship}</p>}>
+    <Layout title="Fellowship">
       <main className="program">
-        <h1 className="headline">Six weeks inside Berkeley’s startup world</h1>
-        <p className="intro">
+        <Header
+          title="Six weeks inside Berkeley’s startup world"
+          form={LINKS.fellowshipForm}
+          status={STATUS.fellowship}
+        >
           The FreeV Fellowship is a friendly introduction to entrepreneurship and venture capital, for
           undergraduates of any background.
-        </p>
+        </Header>
         <Facts items={FACTS} />
         <Section title="What you’ll do">
           <Rows items={TASKS} />

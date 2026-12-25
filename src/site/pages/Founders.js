@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Layout, { Out } from "../Layout";
-import { Facts, Rows, Section } from "../Sections";
-import { STATUS } from "../links";
+import { Facts, Header, Rows, Section } from "../Sections";
+import { LINKS, STATUS } from "../links";
 import { partners } from "../data/partners";
 import { summary, logos, press, testimonials } from "../data/results";
 
@@ -88,14 +88,17 @@ function Quotes() {
 
 export default function Founders() {
   return (
-    <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
+    <Layout title="Founders">
       <main className="founders">
         <div className="program">
-          <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
-          <p className="intro">
+          <Header
+            title="Berkeley’s Zero-Equity Startup Accelerator"
+            form={LINKS.founderForm}
+            status={STATUS.founders}
+          >
             We’re a student-run nonprofit that helps UC Berkeley founders turn research, side projects
             and early products into companies.
-          </p>
+          </Header>
           <Facts items={FACTS} />
           <Section title="What we provide">
             <Rows items={PROVIDE} />
