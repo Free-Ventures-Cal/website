@@ -10,7 +10,7 @@ export default function Incubations() {
   const note = (
     <div className="centered">
       <h1 className="soon">Incubations</h1>
-      <p>Companies we build from the ground up at Berkeley. Coming soon.</p>
+      <p>Companies, projects, and ideas we build from the ground up at Berkeley. Coming soon.</p>
     </div>
   );
   return (
