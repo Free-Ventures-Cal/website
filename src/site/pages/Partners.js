@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import Layout, { Out } from "../Layout";
 import { partners } from "../data/partners";
 
+const EVENTS = ["Hackathons", "Recruiting events", "Fireside chats", "Dinners", "Retreats"];
+
 const REASONS = [
   ["Meet founders early", "Get to know our current and alumni companies."],
   ["Reach Berkeley’s builders", "Students, founders and researchers on ambitious projects."],
@@ -17,24 +19,29 @@ export default function Partners() {
         <h1 className="label">The partners behind Berkeley’s founders</h1>
         <ul className="logos">
           {partners.map(({ name, logo, width, url }) => {
-            const image = <img src={`${process.env.PUBLIC_URL}/partners/${logo}`} alt={name} style={{ width }} />;
+            const image = <img src={`${process.env.PUBLIC_URL}/partners/${logo}`} alt={name} style={{ width: width * 0.8 }} />;
             return <li key={name}>{url ? <Out href={url}>{image}</Out> : image}</li>;
           })}
         </ul>
-        <div>
-          <p className="hosted">
-            We’ve hosted hackathons, recruiting events, fireside chats, dinners and retreats with
-            our sponsors.
-          </p>
-          <ul className="points four">
+        <section className="hosted">
+          <h2>What we’ve hosted with our sponsors</h2>
+          <ul>
+            {EVENTS.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="subhead">Why companies work with us</h2>
+          <ul className="points">
             {REASONS.map(([name, text]) => (
               <li key={name}>
-                <h2>{name}</h2>
+                <h3>{name}</h3>
                 <p>{text}</p>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       </main>
     </Layout>
   );

@@ -1,6 +1,7 @@
 import React from "react";
-import Layout, { Out } from "../Layout";
-import { LINKS, STATUS } from "../links";
+import Layout from "../Layout";
+import { Facts, Rows, Section } from "../Sections";
+import { STATUS } from "../links";
 
 const FACTS = [
   ["Length", "6 weeks"],
@@ -35,61 +36,28 @@ const PERKS = [
   ],
 ];
 
-const Points = ({ items }) => (
-  <ul className="points four">
-    {items.map(([name, text]) => (
-      <li key={name}>
-        <h3>{name}</h3>
-        <p>{text}</p>
-      </li>
-    ))}
-  </ul>
-);
-
 export default function Fellowship() {
   return (
-    <Layout
-      title="Fellowship"
-      note={<p className="centered">{STATUS.fellowship}</p>}
-      action={<Out href={LINKS.fellowshipForm}>Apply to the fellowship</Out>}
-    >
-      <main className="sheet">
-        <h1 className="label">FreeV Fellowship</h1>
-        <p className="headline">Six weeks inside Berkeley’s startup world.</p>
+    <Layout title="Fellowship" note={<p className="centered">{STATUS.fellowship}</p>}>
+      <main className="program">
+        <h1 className="headline">Six weeks inside Berkeley’s startup world</h1>
         <p className="intro">
-          A friendly introduction to entrepreneurship and venture capital for undergraduates of any
-          background or interest. You’ll work alongside founders and see how startups really get
-          built.
+          The FreeV Fellowship is a friendly introduction to entrepreneurship and venture capital, for
+          undergraduates of any background.
         </p>
-        <dl className="facts">
-          {FACTS.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <section>
-          <h2 className="group">What you’ll do</h2>
-          <Points items={TASKS} />
-        </section>
-        <section>
-          <h2 className="group">The final project</h2>
-          <div className="project">
-            <p>
-              You and other fellows are paired with a startup in our batch. Together you find a
-              problem it’s facing and work out what the founders should do about it.
-            </p>
-            <p>
-              At the end of the six weeks, you present your recommendation to the whole Free
-              Ventures team.
-            </p>
-          </div>
-        </section>
-        <section>
-          <h2 className="group">What you get</h2>
-          <Points items={PERKS} />
-        </section>
+        <Facts items={FACTS} />
+        <Section title="What you’ll do">
+          <Rows items={TASKS} />
+        </Section>
+        <Section title="The final project">
+          <p className="lead">
+            You and other fellows are paired with a startup in our batch. Find a problem it’s facing,
+            work out what the founders should do, and present it to the whole Free Ventures team.
+          </p>
+        </Section>
+        <Section title="What you get">
+          <Rows items={PERKS} />
+        </Section>
       </main>
     </Layout>
   );

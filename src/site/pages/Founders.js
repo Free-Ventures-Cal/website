@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Layout, { Out } from "../Layout";
+import { Facts, Rows, Section } from "../Sections";
 import { STATUS } from "../links";
 import { partners } from "../data/partners";
 import { summary, logos, press, testimonials } from "../data/results";
@@ -12,30 +13,26 @@ const FACTS = [
   ["Equity", "We take none"],
 ];
 
-const DETAILS = [
+const PROVIDE = [
   [
-    "Mentors who have done it",
-    "Each Monday you rotate through one-on-one time with four or five mentors. They include founders who have sold or listed companies, and partners at venture firms.",
+    "Mentors",
+    "One-on-one time every Monday with four or five mentors, including founders who have sold or listed companies and partners at venture firms.",
   ],
   [
-    "Curriculum for your batch",
-    "On Wednesdays, experts cover what this group needs most, such as design, product, user interviews or sales.",
+    "Curriculum",
+    "Experts every Wednesday on what your batch needs most, such as design, product or sales.",
   ],
   [
-    "Someone in your corner",
-    "One or two of us are your point people. They give honest feedback, work through problems with you and find the right introductions.",
+    "Point people",
+    "One or two of us are assigned to your startup, for honest feedback, help with problems and the right introductions.",
   ],
   [
     "Funding, legal and banking",
     "Equity-free money for your costs, and help raising from top investors. Cooley and SVB help you incorporate and open an account.",
   ],
   [
-    "Who we look for",
-    "Builders in any industry with an MVP, a prototype or early traction. At least one of you is a Berkeley student.",
-  ],
-  [
-    "Support after the batch",
-    "Alumni companies keep getting help with fundraising, hiring and introductions, plus our sponsors’ benefits.",
+    "After the batch",
+    "Continued help with fundraising, hiring and introductions, plus our sponsors’ benefits.",
   ],
 ];
 
@@ -93,30 +90,23 @@ export default function Founders() {
   return (
     <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
       <main className="founders">
-        <section className="program">
+        <div className="program">
           <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
           <p className="intro">
-            Free Ventures is a student-run nonprofit at UC Berkeley, founded in 2013. We help student
-            founders turn research, side projects and early products into companies.
+            We’re a student-run nonprofit that helps UC Berkeley founders turn research, side projects
+            and early products into companies.
           </p>
-          <dl className="facts">
-            {FACTS.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <h2 className="group">A semester of building, with people who have done it before</h2>
-          <ul className="points">
-            {DETAILS.map(([name, text]) => (
-              <li key={name}>
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <Facts items={FACTS} />
+          <Section title="What we provide">
+            <Rows items={PROVIDE} />
+          </Section>
+          <Section title="Who we look for">
+            <p className="lead">
+              Builders in any industry with an MVP, a prototype or early traction. At least one of you
+              is a Berkeley student.
+            </p>
+          </Section>
+        </div>
         <section className="results">
           <h2 className="summary">{summary}</h2>
           <Logos groups={logos.slice(0, 1)} />

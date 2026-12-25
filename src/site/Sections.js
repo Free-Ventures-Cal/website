@@ -1,0 +1,35 @@
+import React from "react";
+
+// The building blocks shared by the Founders and Fellowship pages.
+
+// Key facts in one line, such as length and time.
+export const Facts = ({ items }) => (
+  <dl className="facts">
+    {items.map(([label, value]) => (
+      <div key={label}>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+// A titled part of the page: the title on the left, the content on the right.
+export const Section = ({ title, children }) => (
+  <section className="part">
+    <h2>{title}</h2>
+    <div>{children}</div>
+  </section>
+);
+
+// A list with one short topic per line.
+export const Rows = ({ items }) => (
+  <ul className="rows">
+    {items.map(([name, text]) => (
+      <li key={name}>
+        <h3>{name}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+);
