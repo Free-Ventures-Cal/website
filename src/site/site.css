@@ -154,14 +154,14 @@ a:hover { color: var(--lilac); }
 .results dd { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px 42px; max-width: 920px; margin: 0 auto; }
 .results a { display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(24px, 4vh, 40px); }
 .program { box-sizing: border-box; width: 100%; max-width: 1240px; padding: clamp(40px, 7vh, 68px) clamp(0px, 3vw, 40px) clamp(64px, 11vh, 110px); }
-.program .headline { max-width: none; margin-bottom: 12px; font-size: clamp(30px, 3.1vw, 42px); }
-.program .intro { max-width: 34em; margin-bottom: 0; }
+.program .intro { margin-bottom: 0; }
 .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px 48px; }
 .masthead > :first-child { flex: 1 1 600px; }
 .apply-now { flex: none; width: 230px; text-align: center; }
 .apply-now a {
   display: block;
   padding: 18px 24px;
+  border-radius: 999px;
   background: #9238cf;
   font-size: 24px;
   font-weight: 500;

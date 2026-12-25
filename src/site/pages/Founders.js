@@ -96,8 +96,8 @@ export default function Founders() {
             form={LINKS.founderForm}
             status={STATUS.founders}
           >
-            We’re a student-run nonprofit that helps UC Berkeley founders turn research, side projects
-            and early products into companies.
+            Free Ventures is a student-run nonprofit at UC Berkeley, founded in 2013. We help student
+            founders turn research, side projects and early products into companies.
           </Header>
           <Facts items={FACTS} />
           <Section title="What we provide">
