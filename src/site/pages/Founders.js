@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Layout, { Out } from "../Layout";
 import { STATUS } from "../links";
 import { partners } from "../data/partners";
-import { summary, logos, press } from "../data/results";
+import { summary, logos, press, testimonials } from "../data/results";
 
 const FACTS = [
   ["Batch", "4 or 5 startups, every spring and fall"],
@@ -39,45 +39,62 @@ const DETAILS = [
   ],
 ];
 
+const Logos = ({ groups }) => (
+  <dl>
+    {groups.map(({ label, items, more }) => (
+      <div key={label}>
+        <dt>{label}</dt>
+        <dd>
+          {items.map(({ name, logo, width }) => (
+            <img
+              key={name}
+              src={`${process.env.PUBLIC_URL}/results/${logo}`}
+              alt={name}
+              style={{ width: `calc(${width}px * var(--scale))` }}
+            />
+          ))}
+          {more && <span className="more">and more</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
+// A row of quotes that slides past. It is drawn twice so the loop has no gap.
+function Quotes() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <section className={paused ? "quotes paused" : "quotes"} aria-labelledby="quotes">
+      <h2 id="quotes">What founders say</h2>
+      <div className="rail">
+        <div className="run">
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} aria-hidden={copy}>
+              {testimonials.map(({ name, company, quote }) => (
+                <li key={name}>
+                  <blockquote>“{quote}”</blockquote>
+                  <p>
+                    {name}, {company}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="pause" onClick={() => setPaused(!paused)}>
+        {paused ? "Play" : "Pause"}
+      </button>
+    </section>
+  );
+}
+
 export default function Founders() {
   return (
     <Layout title="Founders" note={<p className="centered">{STATUS.founders}</p>}>
       <main className="founders">
-        <section className="results">
-          <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
-          <p className="summary">{summary}</p>
-          <dl>
-            {logos.map(({ label, items, more }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  {items.map(({ name, logo, width }) => (
-                    <img
-                      key={name}
-                      src={`${process.env.PUBLIC_URL}/results/${logo}`}
-                      alt={name}
-                      style={{ width: `calc(${width}px * var(--scale))` }}
-                    />
-                  ))}
-                  {more && <span className="more">and more</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <Link to="/portfolio">See every company</Link>
-        </section>
-        <h2 className="supported">Free Ventures and our founders in the news</h2>
-        <ul className="strip press">
-          {press.map(({ name, logo, width, url }) => (
-            <li key={name}>
-              <Out href={url}>
-                <img src={`${process.env.PUBLIC_URL}/press/${logo}`} alt={`${name} article`} style={{ width }} />
-              </Out>
-            </li>
-          ))}
-        </ul>
         <section className="program">
-          <h2 className="headline">A semester of building, with people who have done it before.</h2>
+          <h1 className="headline">Berkeley’s Zero-Equity Startup Accelerator</h1>
           <p className="intro">
             Free Ventures is a student-run nonprofit at UC Berkeley, founded in 2013. We help student
             founders turn research, side projects and early products into companies.
@@ -90,6 +107,7 @@ export default function Founders() {
               </div>
             ))}
           </dl>
+          <h2 className="group">A semester of building, with people who have done it before</h2>
           <ul className="points">
             {DETAILS.map(([name, text]) => (
               <li key={name}>
@@ -99,6 +117,23 @@ export default function Founders() {
             ))}
           </ul>
         </section>
+        <section className="results">
+          <h2 className="summary">{summary}</h2>
+          <Logos groups={logos.slice(0, 1)} />
+          <Quotes />
+          <Logos groups={logos.slice(1)} />
+          <Link to="/portfolio">See every company</Link>
+        </section>
+        <h2 className="supported">Free Ventures and our founders in the news</h2>
+        <ul className="strip press">
+          {press.map(({ name, logo, width, url }) => (
+            <li key={name}>
+              <Out href={url}>
+                <img src={`${process.env.PUBLIC_URL}/press/${logo}`} alt={`${name} article`} style={{ width }} />
+              </Out>
+            </li>
+          ))}
+        </ul>
         <h2 className="supported">Supported by</h2>
         <ul className="strip">
           {partners.map(({ name, logo, width }) => (

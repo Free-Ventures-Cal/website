@@ -50,3 +50,14 @@ export const press = [
   { name: "Medium", logo: "medium.png", width: 114, url: "https://medium.com/@robhat/identifying-propaganda-bots-on-twitter-5240e7cb81a9" },
   { name: "Recode", logo: "recode.png", width: 92, url: "https://www.vox.com/2015/5/7/11562380/searching-for-the-next-stanford-silicon-valley-turns-its-eyes-to" },
 ];
+
+// What founders say, in the row under "Backed by" on the Founders page.
+export const testimonials = [
+  { name: "Kai", company: "Loggicat", quote: "Free Ventures has been 10-100x better than other accelerators I’ve been a part of." },
+  { name: "Noah", company: "Oki", quote: "Oki was just an idea, and we managed to build a product with the support of point people who are constantly checking and pushing us to move forward." },
+  { name: "Mokshith", company: "Placeware", quote: "The point person structure makes them stand out because of the focus on helping founders." },
+  { name: "Pedro", company: "Sportvue", quote: "This is worth the time and that’s the best thing I can say." },
+  { name: "Jared", company: "Polyture", quote: "It wasn’t until the batch that I understood the core competencies of the platform." },
+  { name: "Rishma", company: "BlossomVR", quote: "It was super helpful and interesting to get opinions of people not familiar with VR in mentor sessions." },
+  { name: "Ibrahim", company: "Blackbook", quote: "The curriculum introduced us to startup terminology and ideation, financing, hiring." },
+];

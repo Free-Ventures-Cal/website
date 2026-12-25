@@ -7,6 +7,7 @@
 | "The next:" logos on Portfolio | `src/site/data/berkeleyFounders.js`, with a white SVG in `public/berkeley` |
 | Team and alumni | `src/site/data/team.js`, with a square photo in `public/people` |
 | Founders results line and logos | `src/site/data/results.js`, with a white PNG in `public/results` |
+| Founder testimonials | `testimonials` in `src/site/data/results.js` |
 | News articles on the Founders page | `press` in `src/site/data/results.js`, with a white PNG in `public/press` |
 | Partner logos | `src/site/data/partners.js`, with a PNG in `public/partners` (its own colors, dark ones lightened to show on black) |
 | Page text | `src/site/pages` |
