@@ -106,7 +106,7 @@ export default function Founders() {
           <Section title="Who we look for">
             <p className="lead">
               Builders in any industry with an MVP, a prototype or early traction. At least one of you
-              is a Berkeley student.
+              is a Berkeley student. Graduate and PhD students are welcome!
             </p>
           </Section>
         </div>
