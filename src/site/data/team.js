@@ -1,13 +1,14 @@
 // The current team. To add someone, add a line here and put a square photo in
 // public/people named after them, such as om-gole.jpg. Leave out any link they don't have.
+// The Contact page lists the Directors, with both their email and berkeley addresses.
 export const team = [
   {
     name: "Directors",
     people: [
-      { name: "Om Gole", role: "Managing Director", linkedin: "https://www.linkedin.com/in/omgole/", email: "om@freeventures.org", calendar: "https://calendly.com/omgole-berkeley/ubg-coffee-chats" },
-      { name: "Amelia Khor", role: "Director of Sponsorship", linkedin: "https://www.linkedin.com/in/ameliakhor/", email: "amelia@freeventures.org", calendar: "https://calendly.com/amelia-freeventures/15min?month=2025-09&date=2025-09-06" },
-      { name: "Shivansh Soni", role: "Director of Community", linkedin: "https://www.linkedin.com/in/shivanshsonii/", email: "shivansh@freeventures.org", calendar: "https://calendly.com/shivanshmsoni/free-ventures-coffee-chats" },
-      { name: "Alex Han", role: "Director of Batch", linkedin: "https://www.linkedin.com/in/alexqhan/", email: "alex@freeventures.org", calendar: "https://calendly.com/alexhan-berkeley/new-meeting" },
+      { name: "Om Gole", role: "Managing Director", linkedin: "https://www.linkedin.com/in/omgole/", email: "om@freeventures.org", berkeley: "omgole@berkeley.edu", calendar: "https://calendly.com/omgole-berkeley/ubg-coffee-chats" },
+      { name: "Amelia Khor", role: "Director of Sponsorship", linkedin: "https://www.linkedin.com/in/ameliakhor/", email: "amelia@freeventures.org", berkeley: "ameliakhor@berkeley.edu", calendar: "https://calendly.com/amelia-freeventures/15min?month=2025-09&date=2025-09-06" },
+      { name: "Shivansh Soni", role: "Director of Community", linkedin: "https://www.linkedin.com/in/shivanshsonii/", email: "shivansh@freeventures.org", berkeley: "shivanshsoni@berkeley.edu", calendar: "https://calendly.com/shivanshmsoni/free-ventures-coffee-chats" },
+      { name: "Alex Han", role: "Director of Batch", linkedin: "https://www.linkedin.com/in/alexqhan/", email: "alex@freeventures.org", berkeley: "alexhan@berkeley.edu", calendar: "https://calendly.com/alexhan-berkeley/new-meeting" },
     ],
   },
   {

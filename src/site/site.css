@@ -183,11 +183,21 @@ a:hover { color: var(--lilac); }
 .sheet section + section { margin-top: clamp(48px, 8vh, 76px); }
 .project { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px 60px; }
 .project p { color: var(--text); font-size: 19px; line-height: 1.5; }
-.exec { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 44px 60px; margin-top: clamp(36px, 7vh, 64px); }
-.exec h2 { font-size: 20px; font-weight: 500; line-height: 1.35; }
-.exec p { color: var(--quiet); }
-.exec a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 4px; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em; }
-.exec a:hover { color: var(--lilac); }
+.contact .headline { margin-bottom: 10px; font-size: 28px; }
+.contact .intro { margin-bottom: 36px; font-size: 16px; }
+.contact .group { font-size: 17px; letter-spacing: 0; }
+.contact .follow { margin: 32px 0 0; }
+.contact .socials { font-size: 15px; }
+.exec { max-width: 560px; }
+.exec li { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; padding: 14px 0; border-top: 1px solid #2c1d38; }
+.exec li:last-child { border-bottom: 1px solid #2c1d38; }
+.exec h2 { font-size: 16px; font-weight: 500; }
+.exec p { color: var(--quiet); font-size: 14px; }
+.exec a { display: block; width: fit-content; padding: 2px 0; font-size: 15px; text-decoration-color: #7d3fb0; }
+@media (max-width: 480px) {
+  .exec li { grid-template-columns: 1fr; }
+  .exec a { padding: 7px 0; }
+}
 
 .headline {
   max-width: 14em;
