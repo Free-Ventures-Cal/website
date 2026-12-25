@@ -71,7 +71,10 @@ export default function PixelLogos() {
       const gap = size > 3 ? 1 : 0.5;
       const left = Math.round((width - logo.cols * size) / 2);
       const top = Math.round((height - logo.rows * size) / 2);
-      g.fillStyle = "#fff";
+      const fill = g.createLinearGradient(left, top, width - left, height - top);
+      fill.addColorStop(0, "#e3c4f7");
+      fill.addColorStop(1, "#a94be0");
+      g.fillStyle = fill;
       logo.blocks.forEach(([x, y, delay, strength]) => {
         g.globalAlpha = Math.max(0, Math.min(1, shown * 2 - delay)) * strength;
         g.fillRect(left + x * size, top + y * size, size - gap, size - gap);

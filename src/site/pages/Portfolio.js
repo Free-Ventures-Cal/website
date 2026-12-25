@@ -1,15 +1,18 @@
 import React, { useState } from "react";
 import Layout, { Out } from "../Layout";
 import PixelLogos from "../PixelLogos";
-import { batches, exits } from "../data/companies";
+import { batches, exits, topRaises } from "../data/companies";
 
-function Company({ name, line, tag, url, acquired, batch }) {
-  const buyer = acquired && `Acquired by ${acquired[0]}${batch ? ` in ${acquired[1]}` : ""}`;
+// "batch" is only passed under Exits and Top raises, where it isn't already the heading.
+function Company({ name, line, tag, url, acquired, raised, batch }) {
+  const news = acquired
+    ? `Acquired by ${acquired[0]}${batch ? ` in ${acquired[1]}` : ""}`
+    : raised && `Raised $${raised}M+`;
   return (
     <li>
       <h3>
         {url ? <Out href={url}>{name}</Out> : <span>{name}</span>}
-        <span className="tag">{(batch ? [buyer] : [tag, buyer]).filter(Boolean).join(", ")}</span>
+        <span className="tag">{(batch ? [news] : [tag, news]).filter(Boolean).join(", ")}</span>
       </h3>
       <p>{line}</p>
       {batch && <p className="from">{[batch, tag].filter(Boolean).join(", ")}</p>}
@@ -37,7 +40,11 @@ function Batch({ name, companies }) {
   );
 }
 
-const VIEWS = ["Batches", "Exits"];
+const VIEWS = {
+  Batches: "Batches, newest first",
+  Exits: "Companies that were acquired",
+  "Top raises": "Companies that raised the most",
+};
 
 export default function Portfolio() {
   const [view, setView] = useState("Batches");
@@ -52,7 +59,7 @@ export default function Portfolio() {
         </div>
         <div className="ours">
           <div className="views" role="group" aria-label="Our companies">
-            {VIEWS.map((name) => (
+            {Object.keys(VIEWS).map((name) => (
               <button
                 key={name}
                 type="button"
@@ -71,17 +78,17 @@ export default function Portfolio() {
             className={scrolled ? "batches scrolled" : "batches"}
             onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}
             role="region"
-            aria-label={view === "Exits" ? "Companies that were acquired" : "Batches, newest first"}
+            aria-label={VIEWS[view]}
             tabIndex={0}
           >
-            {view === "Exits" ? (
+            {view === "Batches" ? (
+              batches.map((batch) => <Batch key={batch.name} {...batch} />)
+            ) : (
               <ul className="companies appear">
-                {exits.map((company) => (
+                {(view === "Exits" ? exits : topRaises).map((company) => (
                   <Company key={company.name} {...company} />
                 ))}
               </ul>
-            ) : (
-              batches.map((batch) => <Batch key={batch.name} {...batch} />)
             )}
           </div>
         </div>

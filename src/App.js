@@ -14,23 +14,21 @@ import "./site/site.css";
 const FADE_OUT = 220; // milliseconds, the same as .leaving in site.css
 
 // Keeps the old page up while it fades out, then swaps in the new one, which fades in.
-// The clock and menu stay put, except to and from the landing page, which has no menu.
+// The clock and menu stay put.
 function Pages() {
   const location = useLocation();
   const [shown, setShown] = useState(location);
-  const [whole, setWhole] = useState(false);
   const leaving = location.pathname !== shown.pathname;
 
   useEffect(() => {
     if (!leaving) return undefined;
-    setWhole(location.pathname === "/" || shown.pathname === "/");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = setTimeout(() => setShown(location), still ? 0 : FADE_OUT);
     return () => clearTimeout(timer);
   }, [location, shown, leaving]);
 
   return (
-    <div className={`view${leaving ? " leaving" : ""}${whole ? " whole" : ""}`}>
+    <div className={leaving ? "view leaving" : "view"}>
       <Switch location={shown}>
         <Route exact path="/" component={Home} />
         <Route exact path="/founders" component={Founders} />

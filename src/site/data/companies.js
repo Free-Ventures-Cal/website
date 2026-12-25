@@ -1,5 +1,6 @@
 // Every batch, newest first. "tag" (such as an accelerator) and "url" are optional. For an exit,
-// add acquired: ["Buyer", year] and the company also shows under Exits.
+// add acquired: ["Buyer", year] and the company also shows under Exits. For a big raise, add
+// raised: the total in millions of dollars, rounded down, and it also shows under Top raises.
 export const batches = [
   {
     name: "Fall 2026",
@@ -63,7 +64,7 @@ export const batches = [
       { name: "ChargeNest", line: "Overnight reservations for public EV chargers.", url: "https://chargenest.co" },
       { name: "Fluyo", line: "A self-monitoring tool for women’s intimate health.", url: "https://fluyo.tilda.ws/" },
       { name: "Materri", line: "Materials intelligence for footwear teams.", url: "https://www.materri.com/" },
-      { name: "Watney Robotics", line: "Automated vertical farms run by its own robotic systems.", url: "https://watneyrobotics.com/" },
+      { name: "Watney Robotics", line: "Robots that do the physical work inside AI data centers.", raised: 100, url: "https://watney.com/" },
     ],
   },
   {
@@ -163,7 +164,7 @@ export const batches = [
   {
     name: "Spring 2018",
     companies: [
-      { name: "Gainful", line: "Personalized protein powder, delivered.", tag: "YC Winter 2018" },
+      { name: "Gainful", line: "Personalized protein powder, delivered.", tag: "YC Winter 2018", raised: 7.5 },
       { name: "RoBhat Labs", line: "Machine learning that fights misinformation.", url: "https://www.robhat.com/" },
       { name: "Madtech Labs", line: "Hybrid powertrains for commercial transportation." },
       { name: "Coverstar", line: "A social app for making K-pop music videos.", url: "https://coverstar.app/" },
@@ -185,9 +186,9 @@ export const batches = [
   {
     name: "Spring 2017",
     companies: [
-      { name: "Paladin Drones", line: "Drones that reach 911 calls before first responders do.", tag: "YC Summer 2018" },
+      { name: "Paladin Drones", line: "Drones that reach 911 calls before first responders do.", tag: "YC Summer 2018", raised: 21 },
       { name: "Layer Six", line: "Tools that help teams manage information overload." },
-      { name: "Foresight Mental Health", line: "Personalized mental health care that stays affordable." },
+      { name: "Foresight Mental Health", line: "Personalized mental health care that stays affordable.", raised: 17 },
       { name: "Memory", line: "A voice assistant for people with Alzheimer’s." },
       { name: "Peereditr", line: "One-click feedback on resumes, decks and other visual documents." },
       { name: "Acuity For Moms", line: "Training and community for moms returning to work." },
@@ -243,7 +244,7 @@ export const batches = [
       { name: "Obsidian", line: "Peer-backed payments in flexible installments." },
       { name: "Unboard", line: "Tabletop games brought to the digital world." },
       { name: "Crowd Control", line: "Shows how crowded public places are, live." },
-      { name: "Glints", line: "Real company challenges that build young people’s careers.", url: "https://glints.com/" },
+      { name: "Glints", line: "Real company challenges that build young people’s careers.", raised: 80, url: "https://glints.com/" },
       { name: "Tablink", line: "Organizes and syncs browser tabs." },
     ],
   },
@@ -263,7 +264,8 @@ export const batches = [
 // The order companies appear in under Exits. Any others follow, newest batch first.
 const FIRST = ["Distributed Systems", "Blitz E-Sports", "Wildfire"];
 const rank = ({ name }) => (FIRST.includes(name) ? FIRST.indexOf(name) : FIRST.length);
-export const exits = batches
-  .flatMap((batch) => batch.companies.map((company) => ({ ...company, batch: batch.name })))
-  .filter((company) => company.acquired)
-  .sort((a, b) => rank(a) - rank(b));
+const all = batches.flatMap((batch) =>
+  batch.companies.map((company) => ({ ...company, batch: batch.name }))
+);
+export const exits = all.filter((c) => c.acquired).sort((a, b) => rank(a) - rank(b));
+export const topRaises = all.filter((c) => c.raised).sort((a, b) => b.raised - a.raised);

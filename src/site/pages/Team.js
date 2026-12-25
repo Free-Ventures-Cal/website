@@ -113,7 +113,7 @@ export default function Team() {
           <h2 className="group" id="alumni">
             Alumni
           </h2>
-          <button type="button" className="link pause" onClick={() => setPaused(!paused)}>
+          <button type="button" className="pause" onClick={() => setPaused(!paused)}>
             {paused ? "Play" : "Pause"}
           </button>
         </div>
