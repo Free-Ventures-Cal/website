@@ -1,4 +1,4 @@
-// Partner logos are white PNGs in public/partners. "width" is the size on the Partners page.
+// Partner logos are PNGs in public/partners, in colors that read well on black. "width" is the size on the Partners page.
 export const partners = [
   { name: "Cooley", logo: "cooley.png", width: 99, url: "https://www.cooley.com" },
   { name: "The House Fund", logo: "house.png", width: 50, url: "http://thehouse.fund/" },

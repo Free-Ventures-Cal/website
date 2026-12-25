@@ -30,6 +30,14 @@ const Icon = ({ name }) => (
   </svg>
 );
 
+// A portrait with the Free Ventures logo in its corner.
+const Photo = ({ name, alt = "", className = "" }) => (
+  <span className={`photo ${className}`}>
+    <img src={photo(name)} alt={alt} />
+    <img src={`${process.env.PUBLIC_URL}/favicon.svg`} alt="" className="badge" />
+  </span>
+);
+
 function Person({ name, role, linkedin, email, calendar, open, onClick }) {
   return (
     <li>
@@ -54,7 +62,7 @@ function Person({ name, role, linkedin, email, calendar, open, onClick }) {
           </Out>
         )}
       </div>
-      {open && <img className="headshot appear" src={photo(name)} alt={`Portrait of ${name}`} />}
+      {open && <Photo name={name} alt={`Portrait of ${name}`} className="headshot appear" />}
     </li>
   );
 }
@@ -68,7 +76,7 @@ function Row({ people, back }) {
           <ul key={String(copy)} aria-hidden={copy}>
             {people.map(({ name, role }) => (
               <li key={name}>
-                <img src={photo(name)} alt="" width="76" height="76" />
+                <Photo name={name} />
                 <div>
                   <div className="name">{name}</div>
                   <div className="role">{role}</div>

@@ -170,6 +170,8 @@ const PLANE = [
   "......dddd......",
 ];
 const PLANE_COLORS = { b: "#d9c2ec", d: "#7d3fb0", w: "#d6a546" };
+const CAL_BLUE = "#002676"; // UC Berkeley’s colors, for the banner
+const CAL_GOLD = "#fdb515";
 const ROPE = 8;
 const BANNER_WIDTH = BANNER.length * 6 + 5;
 
@@ -194,7 +196,8 @@ function drawPlane(g, x, y, px, time) {
     for (let cy = 0; cy < 11; cy++) {
       const inside = glyph && (cx - 3) % 6 < 5 && cy >= 2 && cy < 9;
       const lit = inside && glyph.split(" ")[cy - 2][(cx - 3) % 6] === "1";
-      dot(left + cx, cy - 2 + wave, lit ? "#ffffff" : "#55266f");
+      const edge = cy === 0 || cy === 10;
+      dot(left + cx, cy - 2 + wave, lit || edge ? CAL_GOLD : CAL_BLUE);
     }
   }
 }
