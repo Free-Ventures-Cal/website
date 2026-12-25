@@ -1,0 +1,105 @@
+// The current team. To add someone, add a line here and put a square photo in
+// public/people named after them, such as om-gole.jpg. Leave out any link they don't have.
+// The Contact page lists the Directors, with both their email and berkeley addresses.
+export const team = [
+  {
+    name: "Directors",
+    people: [
+      { name: "Om Gole", role: "Managing Director", linkedin: "https://www.linkedin.com/in/omgole/", email: "om@freeventures.org", berkeley: "omgole@berkeley.edu", calendar: "https://calendly.com/omgole-berkeley/ubg-coffee-chats" },
+      { name: "Amelia Khor", role: "Director of Sponsorship", linkedin: "https://www.linkedin.com/in/ameliakhor/", email: "amelia@freeventures.org", berkeley: "ameliakhor@berkeley.edu", calendar: "https://calendly.com/amelia-freeventures/15min?month=2025-09&date=2025-09-06" },
+      { name: "Shivansh Soni", role: "Director of Community", linkedin: "https://www.linkedin.com/in/shivanshsonii/", email: "shivansh@freeventures.org", berkeley: "shivanshsoni@berkeley.edu", calendar: "https://calendly.com/shivanshmsoni/free-ventures-coffee-chats" },
+      { name: "Alex Han", role: "Director of Batch", linkedin: "https://www.linkedin.com/in/alexqhan/", email: "alex@freeventures.org", berkeley: "alexhan@berkeley.edu", calendar: "https://calendly.com/alexhan-berkeley/new-meeting" },
+    ],
+  },
+  {
+    name: "Senior associates",
+    people: [
+      { name: "Aathma Muruganathan", role: "Former Managing Director", linkedin: "https://www.linkedin.com/in/aathma/", email: "aathma@freeventures.org", calendar: "https://calendly.com/aathma-freeventures/free-venture-coffee-chats?month=2025-02" },
+      { name: "Nidhi Gaonkar", role: "Former Director of Sponsorship", linkedin: "https://www.linkedin.com/in/nidhi-gaonkar/", email: "nidhi@freeventures.org", calendar: "https://calendly.com/nidhi-freeventures" },
+      { name: "Shreyash Goli", role: "Former Director of Batch", linkedin: "https://www.linkedin.com/in/shreyash-goli/", email: "shreyash@freeventures.org", calendar: "https://calendly.com/shreyash_goli-berkeley/free-ventures-coffee-chats?month=2025-09" },
+      { name: "Aryan Nangia", role: "Senior Associate", linkedin: "https://www.linkedin.com/in/aryan-nangia/", email: "aryan@freeventures.org", calendar: "https://calendly.com/aryan-nangia-berkeley/30min" },
+      { name: "Juhi Mathur", role: "Senior Associate", linkedin: "https://www.linkedin.com/in/juhi-mathur1/", email: "juhi@freeventures.org", calendar: "https://calendly.com/juhi-freeventures/30min" },
+      { name: "Nathan Guan", role: "Senior Associate", linkedin: "https://www.linkedin.com/in/nathanrguan/", email: "nathan@freeventures.org", calendar: "https://calendly.com/nathanguan-berkeley/30min" },
+    ],
+  },
+  {
+    name: "Associates",
+    people: [
+      { name: "Aaron Bao", role: "Associate", linkedin: "https://www.linkedin.com/in/aaronsbao/", email: "aaron@freeventures.org", calendar: "https://calendar.app.google/UKa7dUeFqkthazdJ9" },
+      { name: "Daniel Bao", role: "Associate", linkedin: "https://www.linkedin.com/in/danielbao1/", email: "daniel@freeventures.org", calendar: "https://calendly.com/daniel-bao-berkeley/30min" },
+      { name: "Divij Motwani", role: "Associate", linkedin: "https://www.linkedin.com/in/divijmotwani/", email: "divij@freeventures.org", calendar: "https://calendly.com/divijmotwani/divij-motwani-coffee-chat?month=2026-02" },
+      { name: "Eleyn Xiong", role: "Associate", linkedin: "https://www.linkedin.com/in/eleyn-xiong/", email: "eleyn@freeventures.org", calendar: "https://calendar.app.google/M1KDQaY2LbPktugv8" },
+      { name: "Leo Xu", role: "Associate", linkedin: "https://www.linkedin.com/in/liyuanleoxu/", email: "leo@freeventures.org", calendar: "https://calendly.com/leoxuliyuan-berkeley/freev-leo-xu" },
+      { name: "Rohit Sandadi", role: "Associate", linkedin: "https://www.linkedin.com/in/rohitsandadi/", email: "rohit@freeventures.org", calendar: "https://calendly.com/rohitsand/chat" },
+      { name: "Sunskriti Jain", role: "Associate", linkedin: "https://www.linkedin.com/in/sunskriti-jain/", email: "sunskriti@freeventures.org", calendar: "https://calendly.com/sunskritijain-berkeley/new-meeting" },
+      { name: "Taj Singh", role: "Associate", linkedin: "https://www.linkedin.com/in/tajsinghcal/", email: "taj@freeventures.org" },
+    ],
+  },
+  {
+    name: "Senior advisors",
+    people: [
+      { name: "Arissa Zheng", role: "Former Managing Director", linkedin: "https://www.linkedin.com/in/arissazheng/", email: "arissa.zheng@berkeley.edu", calendar: "https://calendly.com/arissa-zheng/free-ventures-coffee-chats" },
+      { name: "Sanjay Adhikesaven", role: "Former Managing Director", linkedin: "https://www.linkedin.com/in/sanjayadhikesaven/", email: "sanjay@freeventures.org", calendar: "https://calendly.com/sanjayadhikesaven/free-ventures-coffee-chats" },
+      { name: "Aadith Kannan", role: "Former Director", linkedin: "https://www.linkedin.com/in/aadithkannan/", email: "aadith@freeventures.org", calendar: "https://calendly.com/aadithkannan-hkq/free-venture-coffee-chats" },
+      { name: "Gatik Trivedi", role: "Former Director", linkedin: "https://www.linkedin.com/in/gatik-trivedi/", email: "gatik@freeventures.org", calendar: "https://calendly.com/gatiktrivedi-berkeley/freev" },
+      { name: "Wesley Perronne", role: "Former Director", linkedin: "https://www.linkedin.com/in/wesley-perronne/", email: "wesley@freeventures.org", calendar: "https://calendly.com/wesley-perronne-berkeley/free-ventures-1" },
+      { name: "Swara Agarwal", role: "Senior Advisor", linkedin: "https://www.linkedin.com/in/swara-agarwal/", email: "swara@freeventures.org", calendar: "https://calendly.com/swara-agarwal-sca/freev-20-min-coffee-chat" },
+    ],
+  },
+];
+
+// Alumni for the carousel on the Team page. Photos work the same way.
+export const alumni = [
+  { name: "Alexander Manes", role: "Product Manager, Abnormal Security" },
+  { name: "Christina Guo", role: "Co-Founder, Lookbk" },
+  { name: "Pranav Gulati", role: "Product Manager, Uber" },
+  { name: "Omkar Salpekar", role: "Staff Software Engineer, Facebook" },
+  { name: "Pratik Bhat", role: "AI Product Lead, Drata" },
+  { name: "Kathy Kong", role: "Product Manager, Zoom" },
+  { name: "Aashi Jawar", role: "Product Marketing Intern, TikTok" },
+  { name: "Alice Deng", role: "Co-Founder, Slope Tech" },
+  { name: "Daniella Wenger", role: "Law Clerk, Kirkland & Ellis" },
+  { name: "Blake LaFayette", role: "Principal, Alpine Investors" },
+  { name: "Farbod Nowzad", role: "Co-Founder & CEO, Cashmere" },
+  { name: "Abhay Malik", role: "Founding PM, Predibase" },
+  { name: "Jeff Feng", role: "Partner, Sierrawood" },
+  { name: "Amrit Ayalur", role: "Senior Product Engineer, Ellipsis Labs" },
+  { name: "Damini Satija", role: "Director, Amnesty Tech" },
+  { name: "Keyan Sarrafzadeh", role: "Growth Product Manager, Ramp" },
+  { name: "Kirtan Upadhyaya", role: "Resident Physician, UCI Health" },
+  { name: "Jeremy Fiance", role: "Managing Partner, The House Fund" },
+  { name: "Cameron Baradar", role: "Advisor, BAIR" },
+  { name: "Sam Kirschner", role: "Vice President, Village Global" },
+  { name: "Sean Linehan", role: "Co-Founder & CEO, Placement.com" },
+  { name: "Jasmine Stoy", role: "Member of Product Staff, Simile" },
+  { name: "Nikita Ashok", role: "Senior Software Engineer, Nourish" },
+  { name: "Adhiv Dhar", role: "APM, Twitter" },
+  { name: "Shaantam Chawla", role: "Engineering Lead, Privateer Space" },
+  { name: "Saneel Sreeni", role: "Head of Special Projects, Ritual Foundation" },
+  { name: "Joelene Latief", role: "Software Engineer, Evvy" },
+  { name: "LuLu Holland", role: "CEO, Veritas" },
+  { name: "Maanav Khaitan", role: "Building Infinity" },
+  { name: "Anjan Bharadwaj", role: "Member of Technical Staff, OpenAI" },
+  { name: "Adithya Paramasivam", role: "ML Scientist, Nabla Bio" },
+  { name: "Safwan Masood", role: "GTM, Cognition" },
+  { name: "Varun Nair", role: "Growth Engineer, Conversion" },
+  { name: "Aamir Hudda", role: "Co-Founder & CEO, Attain (YC W22)" },
+  { name: "Samiha Singh", role: "Business Analyst, McKinsey & Co." },
+  { name: "Shlok Singh", role: "Growth, Doorstep AI" },
+  { name: "Alson Chan", role: "Product Manager, Datadog" },
+  { name: "Amy Zhuang", role: "Investor, Plug and Play" },
+  { name: "Hriday Sheth", role: "Software Engineer, Zip" },
+  { name: "Ishaan Shah", role: "Associate, Bain & Co." },
+  { name: "Mahika Valluri", role: "Product Manager, Mercor" },
+  { name: "Pavit Singh", role: "Strategic Projects, Scale AI" },
+  { name: "Radha Singh", role: "Product Deployment Strategist, Persona" },
+  { name: "Rohan Taneja", role: "Software Engineer, Vercel" },
+  { name: "Ashni Sheth", role: "Research and Product, Turing" },
+  { name: "Hiya Shah", role: "Graduate Robotics Researcher, BAIR" },
+  { name: "Hy Nguyen", role: "Founder, Tacit Awareness" },
+  { name: "Kelly Hong", role: "Researcher, Epoch AI" },
+  { name: "Nandu Narayanan", role: "Deployed Engineer, Cognition" },
+];
+
+export const photo = (name) =>
+  `${process.env.PUBLIC_URL}/people/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;

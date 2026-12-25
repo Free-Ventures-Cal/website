@@ -1,56 +1,54 @@
-import React from "react";
-import ContactFormPage from "./Components/ContactFormPage.js";
-import Fellowship from "./Components/Fellowship";
-import EIR from "./Components/EIR";
-// import Scholarship from "./Components/Scholarship";
-import Footer from "./Components/Footer.js";
-import GA from "./Components/GoogleAnalytics";
-import Header from "./Components/Header.js";
-import Home from "./Components/Home.js";
-import Partners from "./Components/Partners.js";
-import Portfolio from "./Components/Portfolio.js";
-import Program from "./Components/Program.js";
-import ScrollToTop from "./Components/ScrollToTop.js";
-import Team from "./Components/Team.js";
+import React, { useEffect, useState } from "react";
+import { BrowserRouter, Route, Switch, useLocation } from "react-router-dom";
+import Home from "./site/pages/Home";
+import Founders from "./site/pages/Founders";
+import Fellowship from "./site/pages/Fellowship";
+import Portfolio from "./site/pages/Portfolio";
+import Incubations from "./site/pages/Incubations";
+import Team from "./site/pages/Team";
+import Partners from "./site/pages/Partners";
+import Contact from "./site/pages/Contact";
+import NotFound from "./site/pages/NotFound";
+import "./site/site.css";
 
-import { Route, BrowserRouter as Router } from "react-router-dom";
+const FADE_OUT = 220; // milliseconds, the same as .leaving in site.css
 
-import FairInfo from "./Components/FairInfo.js";
-import "./styles/App.css";
+// Keeps the old page up while it fades out, then swaps in the new one, which fades in.
+// The clock and menu stay put.
+function Pages() {
+  const location = useLocation();
+  const [shown, setShown] = useState(location);
+  const leaving = location.pathname !== shown.pathname;
 
-function App() {
+  useEffect(() => {
+    if (!leaving) return undefined;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => setShown(location), still ? 0 : FADE_OUT);
+    return () => clearTimeout(timer);
+  }, [location, shown, leaving]);
+
   return (
-    <Router>
-      {GA.init() && <GA.RouteTracker />}
-      <ScrollToTop>
-        <div>
-          <Header />
-          <Route exact path="/" component={Home} />
-          <Route exact path="/team" component={Team} />
-          <Route exact path="/partners" component={Partners} />
-          <Route exact path="/contact" component={ContactFormPage} />
-          {/* <Route exact path="/apply" component={Apply} /> */}
-          <Route path='/apply' component={() => {
-            window.location.replace('https://ats.tacitawareness.com/jobs/4ec876cdcd0942838a7387f495cd0d98');
-            }}
-          />
-          <Route exact path="/fellowship" component={Fellowship} />
-          <Route exact path="/eir" component={EIR} />
-          {/* <Route exact path="/scholarship" component={Scholarship} /> */}
-          <Route exact path="/fairinfo" component={FairInfo} />
-          <Route
-            exact
-            path="/portfolio"
-            render={(props) => (
-              <Portfolio {...props} sideBarTabName={"Fall 2020"} />
-            )}
-          />
-          <Route exact path="/program" component={Program} />
-          <Footer />
-        </div>
-      </ScrollToTop>
-    </Router>
+    <div className={leaving ? "view leaving" : "view"}>
+      <Switch location={shown}>
+        <Route exact path="/" component={Home} />
+        <Route exact path="/founders" component={Founders} />
+        <Route exact path="/fellowship" component={Fellowship} />
+        <Route exact path="/portfolio" component={Portfolio} />
+        <Route exact path="/incubations" component={Incubations} />
+        <Route exact path="/team" component={Team} />
+        <Route exact path="/partners" component={Partners} />
+        <Route exact path="/contact" component={Contact} />
+        <Route component={NotFound} />
+      </Switch>
+    </div>
   );
 }
 
-export default App;
+// Old addresses such as /program are redirected in public/_redirects.
+export default function App() {
+  return (
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <Pages />
+    </BrowserRouter>
+  );
+}
