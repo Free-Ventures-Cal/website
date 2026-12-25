@@ -1,5 +1,6 @@
 import React from "react";
 import Layout from "../Layout";
+import Network from "../Network";
 import { Facts, Header, Rows, Section } from "../Sections";
 import { LINKS, STATUS } from "../links";
 
@@ -44,6 +45,7 @@ export default function Fellowship() {
           title="Six weeks inside Berkeley’s startup world"
           form={LINKS.fellowshipForm}
           status={STATUS.fellowship}
+          art={<Network />}
         >
           The FreeV Fellowship is a friendly introduction to entrepreneurship and venture capital, for
           undergraduates of any background.

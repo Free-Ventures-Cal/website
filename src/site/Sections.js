@@ -3,9 +3,10 @@ import { Out } from "./Layout";
 
 // The building blocks shared by the Founders and Fellowship pages.
 
-// The top of the page: title, intro and the big Apply button.
-export const Header = ({ title, form, status, children }) => (
-  <header>
+// The top of the page: title, intro and the big Apply button. "art" sits to the right of them.
+export const Header = ({ title, form, status, art, children }) => (
+  <header className="masthead">
+    {art}
     <h1 className="headline">{title}</h1>
     <p className="intro">{children}</p>
     <div className="apply-now">
