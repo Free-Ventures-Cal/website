@@ -1,22 +1,4 @@
-# The preview address
-/new          /           301
-/new/*        /:splat     301
-
+/new/*    /new/index.html    200
+/*    /   200
 https://freev.netlify.com/* https://www.freeventures.org/:splat 301!
 
-# Old addresses
-/apply        https://forms.gle/Z4MtgBDPSNSmUBADA  302
-/program      /founders   301
-/fairinfo     /partners   302
-/eir          /           302
-/scholarship  /           302
-
-# Pages
-/founders     /index.html  200
-/fellowship   /index.html  200
-/portfolio    /index.html  200
-/incubations  /index.html  200
-/team         /index.html  200
-/partners     /index.html  200
-/contact      /index.html  200
-/*            /index.html  404
