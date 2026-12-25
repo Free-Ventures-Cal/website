@@ -155,17 +155,6 @@ a:hover { color: var(--lilac); }
 .results a { display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(24px, 4vh, 40px); }
 .program { box-sizing: border-box; width: 100%; max-width: 1240px; padding: clamp(40px, 7vh, 68px) clamp(0px, 3vw, 40px) clamp(64px, 11vh, 110px); }
 .program .intro { margin-bottom: 0; }
-.masthead { position: relative; }
-/* Reaches above the title so the rocket can leave through the top of the page */
-.rocket {
-  position: absolute;
-  top: -150px;
-  right: 0;
-  width: clamp(300px, 29vw, 440px);
-  height: calc(100% + 150px);
-  pointer-events: none;
-}
-@media (max-width: 1000px) { .rocket { display: none; } }
 .apply-now { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 26px; }
 .apply-now a {
   box-sizing: border-box;
